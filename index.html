@@ -1,0 +1,1999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Government Polytechnic College</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:"Segoe UI",Arial,sans-serif}
+body{min-height:100vh;background:linear-gradient(135deg,#dff3ff,#eef9f1,#e9e5ff);color:#172033}
+.container{width:94%;max-width:1200px;margin:30px auto}
+.hidden{display:none!important}
+.card{background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border-radius:24px;padding:28px;margin-bottom:25px;box-shadow:0 18px 45px rgba(31,41,55,.12)}
+.main-header{position:relative;overflow:hidden;border-radius:24px;padding:35px 25px;margin-bottom:25px;background:linear-gradient(135deg,#172554,#2563eb,#06b6d4);color:white}
+.header-content{text-align:center}
+.main-header h1{font-size:31px;letter-spacing:1px;margin-bottom:8px}
+.section-title{font-size:22px;font-weight:800;margin-bottom:20px;color:#172554}
+.selection-layout{display:grid;grid-template-columns:1.1fr .9fr;gap:25px}
+.panel{background:#fff;border-radius:20px;padding:22px;border:1px solid #e5e7eb;box-shadow:0 10px 30px rgba(15,23,42,.07)}
+.department-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.department-btn:nth-child(1){grid-column:1/span 2}.department-btn:nth-child(2){grid-column:3/span 2}.department-btn:nth-child(3){grid-column:5/span 2}.department-btn:nth-child(4){grid-column:2/span 2}.department-btn:nth-child(5){grid-column:4/span 2}
+.department-btn{border:2px solid #dbeafe;min-height:72px;border-radius:18px;color:#172554;background:linear-gradient(145deg,#eff6ff,#f8fafc);font-size:19px;font-weight:800;cursor:pointer}
+.department-btn.active{color:white;border-color:transparent;background:linear-gradient(135deg,#1d4ed8,#06b6d4)}
+.selection-panel{background:linear-gradient(145deg,#f8fbff,#f0fdf4);border:1px solid #dbeafe;border-radius:20px;padding:22px}
+.selection-status{padding:14px 16px;border-radius:14px;background:#eff6ff;border:1px solid #bfdbfe;margin-top:14px}
+.status-label,.info-label{font-size:12px;color:#64748b;font-weight:700;text-transform:uppercase}
+.status-value,.info-value{font-size:17px;font-weight:800;color:#172554;margin-top:3px}
+.form-group{margin-bottom:18px}
+label{display:block;font-weight:700;margin-bottom:8px;color:#334155}
+input,select{width:100%;padding:13px 15px;border:1.5px solid #cbd5e1;border-radius:13px;outline:none;background:white;font-size:15px}
+button{border:none;padding:11px 18px;border-radius:12px;cursor:pointer;font-weight:800}
+.submit-btn{color:white;padding:13px 30px;background:linear-gradient(135deg,#172554,#2563eb)}
+.add-btn{background:#dcfce7;color:#166534}.edit-btn{background:#fef3c7;color:#92400e}.delete-btn{background:#fee2e2;color:#991b1b}.pdf-btn{background:#e2e8f0;color:#1e293b}.marks-btn{background:#dbeafe;color:#1d4ed8}.attendance-btn{background:#fce7f3;color:#be185d}.back-btn{background:#ede9fe;color:#6d28d9}.logout-btn{background:#fee2e2;color:#991b1b}
+.save-edit-btn{background:#dcfce7;color:#166534}.cancel-edit-btn{background:#e2e8f0;color:#334155}
+.top-bar{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.page-title{font-size:25px;font-weight:800;color:#172554}
+.info-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin:20px 0}
+.info-box{padding:17px;border-radius:15px;background:#f8fafc;border:1px solid #e2e8f0}
+.semester-filter{padding:20px;border-radius:18px;background:linear-gradient(135deg,#ecfeff,#eff6ff);border:1px solid #bae6fd;margin-bottom:20px}
+.selected-title{text-align:center;padding:15px;border-radius:15px;background:#172554;color:white;margin-bottom:20px}
+.table-wrap{overflow:auto;border-radius:17px;border:1px solid #e2e8f0}
+table{width:100%;border-collapse:collapse;background:white}
+th,td{padding:12px;border-bottom:1px solid #e5e7eb;text-align:center;white-space:nowrap}
+th{background:linear-gradient(135deg,#172554,#1d4ed8);color:white;font-size:14px}
+td{color:#334155;font-size:14px}
+.action-buttons{white-space:nowrap}.action-bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.subject-tabs{display:flex;gap:10px;flex-wrap:wrap}
+.subject-tab{background:#f1f5f9;color:#334155;border:1px solid #cbd5e1}
+.subject-tab.active{background:linear-gradient(135deg,#172554,#2563eb);color:white}
+.marks-input{width:75px;padding:8px;text-align:center}
+.calendar-box{padding:18px;border-radius:18px;background:#fdf2f8;border:1px solid #fbcfe8;margin-bottom:20px}
+.month-title{font-size:18px;font-weight:800;color:#9d174d}
+.syllabus-options{display:flex;gap:18px;flex-wrap:wrap;padding:13px 15px;border:1px solid #bfdbfe;border-radius:13px;background:#eff6ff}
+.syllabus-option{display:flex;align-items:center;gap:7px;font-weight:800;color:#172554}.syllabus-option input{width:auto}
+.attendance-subject-title{text-align:center;padding:15px;border-radius:15px;background:linear-gradient(135deg,#fce7f3,#fdf2f8);color:#9d174d;font-size:19px;font-weight:800;margin-bottom:20px}
+
+.present-total{
+    font-weight:900!important;
+    color:#166534!important;
+    background:#dcfce7!important;
+    text-align:center!important;
+}
+.absent-total{
+    font-weight:900!important;
+    color:#991b1b!important;
+    background:#fee2e2!important;
+    text-align:center!important;
+}
+.attendance-percent{
+    font-weight:900!important;
+    text-align:center!important;
+}
+.attendance-percent{font-weight:900;color:#166534}
+.attendance-week{
+    background:linear-gradient(135deg,#172554,#2563eb)!important;
+    color:white!important;
+    font-weight:900!important;
+    text-align:center!important;
+}
+.sunday-cell{
+    background:#f8fafc!important;
+    color:#94a3b8!important;
+    cursor:default!important;
+}
+.attendance-date{
+    display:block;
+    font-size:9px;
+    margin-top:2px;
+    font-weight:700;
+}
+.attendance-cell{
+    text-align:center;
+    vertical-align:middle;
+    min-width:42px;
+    height:44px;
+    cursor:pointer;
+    user-select:none;
+    font-weight:900;
+    font-size:16px;
+    transition:all .15s ease;
+}
+.attendance-cell:hover{background:#f8fafc}
+.attendance-cell.present-cell{
+    background:#dcfce7!important;
+    color:#166534!important;
+}
+.attendance-cell.absent-cell{
+    background:#fee2e2!important;
+    color:#991b1b!important;
+}
+@media(max-width:600px){
+    .attendance-cell{
+        min-width:34px;
+        height:40px;
+        font-size:14px;
+        padding:4px!important;
+    }
+}
+
+.login-box{max-width:420px;margin:20px auto;padding:22px;border-radius:20px;background:#f8fafc;border:1px solid #dbeafe}
+.forgot-link{display:block;text-align:right;margin-top:-8px;margin-bottom:15px;color:#2563eb;font-weight:800;cursor:pointer}
+.reset-box{max-width:450px;margin:20px auto;padding:25px;border-radius:20px;background:#fff;border:1px solid #bfdbfe;box-shadow:0 10px 30px rgba(15,23,42,.08)}
+.reset-title{text-align:center;color:#172554;font-size:22px;font-weight:800;margin-bottom:20px}
+.security-question{padding:14px;border-radius:12px;background:#eff6ff;border:1px solid #bfdbfe;color:#172554;font-weight:800;margin-bottom:18px}
+
+.print-only{display:none}
+
+@media(max-width:850px){
+.selection-layout{grid-template-columns:1fr}.department-grid{grid-template-columns:1fr 1fr}
+.department-btn:nth-child(1),.department-btn:nth-child(2),.department-btn:nth-child(3),.department-btn:nth-child(4),.department-btn:nth-child(5){grid-column:auto}
+.info-grid{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+.container{width:96%;margin:15px auto}.card{padding:18px}.department-grid{grid-template-columns:1fr}
+.department-btn{min-height:58px}th,td{font-size:11px;padding:7px}.subject-tab{font-size:12px;padding:9px 10px}
+}
+
+@media print{
+@page{size:A4 landscape;margin:4mm}
+html,body{background:white!important}
+body *{visibility:hidden}
+body.print-students #studentPage,body.print-students #studentPage *,
+body.print-marks #marksPage,body.print-marks #marksPage *,
+body.print-attendance #attendancePage,body.print-attendance #attendancePage *{visibility:visible}
+body.print-students #studentPage,body.print-marks #marksPage,body.print-attendance #attendancePage{display:block!important;position:absolute!important;top:0;left:0;width:100%;padding:4mm;background:white!important;box-shadow:none!important}
+.no-print,.action-buttons,button,.semester-filter,.calendar-box{display:none!important}
+.print-only{display:block!important}
+table{width:100%;border-collapse:collapse}th,td{border:1px solid #000!important;color:#000!important}
+th{background:#172554!important;color:white!important;-webkit-print-color-adjust:exact!important}
+body.print-attendance #attendancePage{font-size:8px!important}
+body.print-attendance #attendancePage .main-header{padding:7px!important;margin-bottom:7px!important}
+body.print-attendance #attendancePage .main-header h1{font-size:15px!important}
+body.print-attendance #attendancePage .info-grid{grid-template-columns:repeat(4,1fr)!important;gap:4px!important;margin:5px 0!important}
+body.print-attendance #attendancePage .info-box{padding:4px!important;border:1px solid #000!important;border-radius:0!important}
+body.print-attendance #attendancePage .table-wrap{overflow:visible!important;border:0!important}
+body.print-attendance #attendancePage table{table-layout:fixed!important;font-size:5.5px!important}
+body.print-attendance #attendancePage th,body.print-attendance #attendancePage td{padding:1.5px .5px!important;height:15px!important}
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<!-- LOGIN / SELECTION -->
+<div class="card" id="collegePage">
+<div class="main-header">
+<div class="header-content"><h1>GOVERNMENT POLYTECHNIC COLLEGE</h1></div>
+</div>
+
+<div class="selection-layout">
+<div class="panel">
+<div class="section-title">Select Department</div>
+<div class="department-grid">
+<button class="department-btn" onclick="selectDepartment('CSE',this)">CSE</button>
+<button class="department-btn" onclick="selectDepartment('EEE',this)">EEE</button>
+<button class="department-btn" onclick="selectDepartment('MECH',this)">MECH</button>
+<button class="department-btn" onclick="selectDepartment('AET',this)">AET</button>
+<button class="department-btn" onclick="selectDepartment('MINING',this)">MINING</button>
+</div>
+</div>
+
+<div class="selection-panel">
+
+<div class="form-group hidden" id="mentorBox">
+<label>Select Mentor</label>
+<select id="mentorName" onchange="mentorSelected()">
+<option value="">Select Mentor</option>
+</select>
+</div>
+
+<div class="form-group hidden" id="passwordBox">
+<label>Mentor Password</label>
+<input type="password" id="mentorPassword" placeholder="Enter Mentor Password">
+
+<span class="forgot-link" onclick="showForgotPassword()">Forgot Password?</span>
+</div>
+
+<div class="form-group hidden" id="syllabusBox">
+<label>Select Syllabus</label>
+<div class="syllabus-options">
+<label class="syllabus-option"><input type="radio" name="syllabus" value="C-25" onchange="selectSyllabus('C-25')">C-25 (1st - 4th Sem)</label>
+<label class="syllabus-option"><input type="radio" name="syllabus" value="C-20" onchange="selectSyllabus('C-20')">C-20 (5th - 6th Sem)</label>
+</div>
+</div>
+
+<div class="form-group hidden" id="semesterBox">
+<label>Select Semester</label>
+<select id="firstPageSemester" onchange="semesterSelected()"><option value="">Select Semester</option></select>
+</div>
+
+<div class="selection-status"><div class="status-label">Department</div><div class="status-value" id="selectedDepartmentText">Not Selected</div></div>
+<div class="selection-status"><div class="status-label">Mentor</div><div class="status-value" id="selectedMentorText">Not Selected</div></div>
+<div class="selection-status"><div class="status-label">Syllabus</div><div class="status-value" id="selectedSyllabusText">Not Selected</div></div>
+</div>
+</div>
+
+<div style="text-align:center;margin-top:25px">
+<button class="submit-btn" onclick="submitCollege()">🔐 Mentor Login →</button>
+</div>
+
+<!-- FORGOT PASSWORD -->
+<div id="forgotBox" class="reset-box hidden">
+
+<div class="reset-title">🔑 Forgot Mentor Password</div>
+
+<div class="form-group">
+<label>Mentor</label>
+<input type="text" id="forgotMentor" readonly>
+</div>
+
+<div class="security-question" id="securityQuestion">
+Security Question will appear here
+</div>
+
+<div class="form-group">
+<label>Your Answer</label>
+<input type="text" id="securityAnswer" placeholder="Enter your answer">
+</div>
+
+<button class="submit-btn" style="width:100%" onclick="verifySecurityAnswer()">
+Verify Answer
+</button>
+
+<div id="newPasswordSection" class="hidden" style="margin-top:20px">
+
+<div class="form-group">
+<label>New Password</label>
+<input type="password" id="newMentorPassword" placeholder="Enter new password">
+</div>
+
+<div class="form-group">
+<label>Confirm New Password</label>
+<input type="password" id="confirmMentorPassword" placeholder="Confirm new password">
+</div>
+
+<button class="add-btn" style="width:100%" onclick="resetMentorPassword()">
+🔐 Change Password
+</button>
+
+</div>
+
+<button class="back-btn" style="width:100%;margin-top:12px" onclick="closeForgotPassword()">
+Back to Login
+</button>
+
+</div>
+
+</div>
+
+<!-- STUDENT PAGE -->
+<div class="card hidden" id="studentPage">
+<div class="top-bar">
+<div><div class="page-title">Student Details</div><p style="color:#64748b;margin-top:4px">Manage student information and records</p></div>
+<div>
+<button class="add-btn no-print" onclick="showAddStudentPage()">+ Add Student</button>
+<button class="logout-btn no-print" onclick="logout()">Logout</button>
+</div>
+</div>
+
+<div class="info-grid">
+<div class="info-box"><div class="info-label">Mentor</div><div class="info-value" id="displayMentor"></div></div>
+<div class="info-box"><div class="info-label">Department</div><div class="info-value" id="displayDepartment"></div></div>
+<div class="info-box"><div class="info-label">Syllabus</div><div class="info-value" id="displaySyllabus"></div></div>
+<div class="info-box"><div class="info-label">Semester</div><div class="info-value" id="displayStudentSemester"></div></div>
+</div>
+
+<div class="semester-filter no-print">
+<div class="form-group"><label>Select Semester</label>
+<select id="studentSemesterFilter" onchange="filterStudentsBySemester()">
+<option value="ALL">All Semesters</option>
+<option>1st Sem</option><option>2nd Sem</option><option>3rd Sem</option><option>4th Sem</option><option>5th Sem</option><option>6th Sem</option>
+</select></div>
+</div>
+
+<div class="selected-title"><h2 id="studentListTitle">All Semester Students</h2></div>
+<div class="panel no-print" style="margin-bottom:20px"><div class="section-title">Subjects</div><div id="subjectTabs" class="subject-tabs"></div></div>
+
+<div class="edit-box hidden no-print" id="editStudentForm" style="background:#fffbeb;border:1px solid #fde68a;border-radius:18px;padding:22px;margin-bottom:20px">
+<div class="section-title">Edit Student Details</div>
+<input type="hidden" id="editIndex">
+<div class="form-group"><label>Student Name</label><input type="text" id="editStudentName"></div>
+<div class="form-group"><label>Register Number</label><input type="text" id="editRegisterNumber"></div>
+<div class="form-group"><label>Phone No</label><input type="tel" id="editPhoneNumber" maxlength="10"></div>
+<div class="form-group"><label>Semester</label><select id="editSemester"></select></div>
+<button class="save-edit-btn" onclick="saveEditedStudent()">Save Changes</button>
+<button class="cancel-edit-btn" onclick="cancelEdit()">Cancel</button>
+</div>
+
+<div class="table-wrap"><table>
+<thead><tr><th>Sl.No</th><th>Name</th><th>Register No</th><th>Semester</th><th>Phone No</th><th class="no-print">Action</th></tr></thead>
+<tbody id="studentBody"></tbody>
+</table></div>
+
+<div class="action-bar no-print">
+<button class="pdf-btn" onclick="exportStudents()">Export to Print</button>
+<button class="marks-btn" onclick="showMarksPage()">Marks Entry</button>
+<button class="attendance-btn" onclick="showAttendancePage()">Attendance</button>
+<button class="back-btn" onclick="backToFirstPage()">Back</button>
+</div>
+</div>
+
+<!-- ADD STUDENT -->
+<div class="card hidden" id="addStudentPage">
+<div class="main-header"><div class="header-content"><h1>ADD STUDENT</h1><p>Enter New Student Details</p></div></div>
+<div class="selection-layout">
+<div class="panel">
+<div class="form-group"><label>Student Name</label><input type="text" id="newStudentName" placeholder="Enter Student Name"></div>
+<div class="form-group"><label>Register Number</label><input type="text" id="newRegisterNumber" placeholder="Enter Register Number"></div>
+</div>
+<div class="panel">
+<div class="form-group"><label>Phone No</label><input type="tel" id="newPhoneNumber" maxlength="10" placeholder="10 digit Phone Number"></div>
+<div class="form-group"><label>Semester</label><select id="newSemester"></select></div>
+</div>
+</div>
+<div class="selection-status"><div class="status-label">Department</div><div class="status-value" id="addPageDepartment">-</div></div>
+<div class="selection-status"><div class="status-label">Mentor</div><div class="status-value" id="addPageMentor">-</div></div>
+<div class="selection-status"><div class="status-label">Syllabus</div><div class="status-value" id="addPageSyllabus">-</div></div>
+<div class="action-bar"><button class="add-btn" onclick="addStudentFromPage()">Add Student</button><button class="back-btn" onclick="backToStudentPageFromAdd()">Back</button></div>
+</div>
+
+<!-- MARKS PAGE -->
+<div class="card hidden" id="marksPage">
+<div class="main-header"><div class="header-content"><h1>STUDENT MARKS</h1><p id="marksSubjectTitle">Subject-wise Test Performance</p></div></div>
+<div class="info-grid">
+<div class="info-box"><div class="info-label">Mentor</div><div class="info-value" id="marksMentor"></div></div>
+<div class="info-box"><div class="info-label">Department</div><div class="info-value" id="marksDepartment"></div></div>
+<div class="info-box"><div class="info-label">Syllabus</div><div class="info-value" id="marksSyllabus"></div></div>
+<div class="info-box"><div class="info-label">Semester</div><div class="info-value" id="marksSemester"></div></div>
+</div>
+<div class="panel no-print" style="margin-bottom:20px"><div class="section-title">Select Subject</div><div id="marksSubjectTabs" class="subject-tabs"></div></div>
+<div class="table-wrap"><table><thead><tr><th>Sl.No</th><th>Name</th><th>Register No</th><th>Test 1</th><th>Test 2</th><th>Test 3</th><th>Test 4</th><th>Total</th></tr></thead><tbody id="marksBody"></tbody></table></div>
+<div class="action-bar no-print"><button class="pdf-btn" onclick="exportMarks()">Export Marks</button><button class="back-btn" onclick="backToStudents()">Back</button></div>
+</div>
+
+<!-- ATTENDANCE PAGE -->
+<div class="card hidden" id="attendancePage">
+<div class="main-header"><div class="header-content"><h1>STUDENT ATTENDANCE</h1><p id="attendanceSubjectTitle">Subject-wise Monthly Attendance</p></div></div>
+<div class="info-grid">
+<div class="info-box"><div class="info-label">Mentor</div><div class="info-value" id="attendanceMentor"></div></div>
+<div class="info-box"><div class="info-label">Department</div><div class="info-value" id="attendanceDepartment"></div></div>
+<div class="info-box"><div class="info-label">Syllabus</div><div class="info-value" id="attendanceSyllabus"></div></div>
+<div class="info-box"><div class="info-label">Semester</div><div class="info-value" id="attendanceSemester"></div></div>
+</div>
+
+<div class="panel no-print" style="margin-bottom:20px"><div class="section-title">Select Subject</div><div id="attendanceSubjectTabs" class="subject-tabs"></div></div>
+<div class="attendance-subject-title">Subject: <span id="attendanceSelectedSubject">-</span></div>
+<div class="no-print" style="text-align:center;margin:-8px 0 18px;color:#64748b;font-size:13px;font-weight:700">
+Blank days are not counted in P, A or Attendance %
+</div>
+
+<div class="calendar-box no-print">
+<div class="month-title">📅 Select Month</div>
+<div class="form-group" style="margin-top:15px"><input type="month" id="attendanceMonth" onchange="displayAttendance()"></div>
+</div>
+
+<div class="print-only" id="attendancePrintTitle"></div>
+<div class="table-wrap"><table><thead id="attendanceHead"></thead><tbody id="attendanceBody"></tbody></table></div>
+
+<div class="action-bar no-print">
+<button class="pdf-btn" onclick="exportAttendance()">Export Attendance</button>
+<button class="back-btn" onclick="backFromAttendance()">Back</button>
+</div>
+</div>
+</div>
+
+<script>
+
+let allStudents=JSON.parse(localStorage.getItem("mentorDepartmentStudents"))||{};
+let currentDepartment="",currentMentor="",currentSyllabus="",selectedSemester="ALL",selectedSubject="";
+let resetMentor="";
+
+const semesterOptions={
+"C-25":["1st Sem","2nd Sem","3rd Sem","4th Sem"],
+"C-20":["5th Sem","6th Sem"]
+};
+
+const departmentMentors={
+CSE:["Ranganath","Raghavendra","Basavaraj","Tejashwini","Laxmi","Vijay laxmi"],
+EEE:["Veeresh HOD","Veeresh","Uday Kumar","Anjum","Shivasharana","Mamad ali"],
+MECH:["Nagaraja","Anuradha"],
+AET:["Chandrashackar","Sandeep","Mahantesh"],
+MINING:["Anuradha","Mahantesh"]
+};
+
+/* DEFAULT PASSWORDS */
+const mentorPasswords={
+"Ranganath":"1234",
+"Raghavendra":"1234",
+"Basavaraj":"1234",
+"Tejashwini":"1234",
+"Laxmi":"1234",
+"Vijay laxmi":"1234",
+"Veeresh HOD":"1234",
+"Veeresh":"1234",
+"Uday Kumar":"1234",
+"Anjum":"1234",
+"Shivasharana":"1234",
+"Mamad ali":"1234",
+"Nagaraja":"1234",
+"Anuradha":"1234",
+"Chandrashackar":"1234",
+"Sandeep":"1234",
+"Mahantesh":"1234"
+};
+
+/* SECURITY QUESTIONS */
+const mentorSecurity={
+"Ranganath":{
+question:"What is your favourite colour?",
+answer:"blue"
+},
+"Raghavendra":{
+question:"What is your favourite food?",
+answer:"idli"
+},
+"Basavaraj":{
+question:"What is your birth place?",
+answer:"mysore"
+},
+"Tejashwini":{
+question:"What is your favourite colour?",
+answer:"pink"
+},
+"Laxmi":{
+question:"What is your favourite food?",
+answer:"dosa"
+},
+"Vijay laxmi":{
+question:"What is your favourite colour?",
+answer:"blue"
+},
+"Veeresh HOD":{
+question:"What is your favourite food?",
+answer:"idli"
+},
+"Veeresh":{
+question:"What is your birth place?",
+answer:"mysore"
+},
+"Uday Kumar":{
+question:"What is your favourite colour?",
+answer:"green"
+},
+"Anjum":{
+question:"What is your favourite food?",
+answer:"dosa"
+},
+"Shivasharana":{
+question:"What is your favourite colour?",
+answer:"blue"
+},
+"Mamad ali":{
+question:"What is your favourite food?",
+answer:"idli"
+},
+"Nagaraja":{
+question:"What is your favourite colour?",
+answer:"black"
+},
+"Anuradha":{
+question:"What is your favourite food?",
+answer:"dosa"
+},
+"Chandrashackar":{
+question:"What is your favourite colour?",
+answer:"blue"
+},
+"Sandeep":{
+question:"What is your favourite food?",
+answer:"idli"
+},
+"Mahantesh":{
+question:"What is your favourite colour?",
+answer:"green"
+}
+};
+
+/* LOAD CHANGED PASSWORDS */
+let savedMentorPasswords=
+JSON.parse(localStorage.getItem("mentorPasswords"))||{};
+
+Object.keys(savedMentorPasswords).forEach(m=>{
+mentorPasswords[m]=savedMentorPasswords[m];
+});
+
+const subjects={
+CSE:{
+"1st Sem":["Engineering Mathematics-I","Engineering Physics","Engineering Chemistry","Essential English Communication","IT Skills"],
+"2nd Sem":["Engineering Mathematics-II","Engineering Chemistry","Programming in C","Digital Electronics","Web Technologies"],
+"3rd Sem":["Data Structures","Object Oriented Programming","Computer Organization","Database Management System","Operating Systems"],
+"4th Sem":["Computer Networks","Software Engineering","Java Programming","Microprocessor and Microcontroller","Web Application Development"],
+"5th Sem":["Artificial Intelligence and Machine Learning","Full Stack Development","Cloud Computing","Cyber Security"],
+"6th Sem":["Project / Internship"]
+},
+EEE:{
+"1st Sem":["Engineering Mathematics-I","Engineering Physics","Engineering Chemistry","Essential English Communication","IT Skills"],
+"2nd Sem":["Engineering Mathematics-II","Engineering Chemistry","Concepts of Electrical Circuit","Electrical Measurements","Digital Electronics"],
+"3rd Sem":["Electrical Machines-I","Electrical Measurements and Instrumentation","Power Electronics","Electrical Installation","Electrical Engineering Materials"],
+"4th Sem":["Electrical Machines-II","Power Systems","Microcontroller","Switchgear and Protection","Electrical Utilization"],
+"5th Sem":["Power System Analysis","Electrical Drives","Industrial Automation","Power Electronics"],
+"6th Sem":["Project / Internship"]
+},
+MECH:{
+"1st Sem":["Engineering Mathematics-I","Engineering Physics","Engineering Chemistry","Essential English Communication","IT Skills"],
+"2nd Sem":["Engineering Mathematics-II","Engineering Chemistry","Engineering Mechanics","Manufacturing Process","Workshop Practice"],
+"3rd Sem":["Strength of Materials","Thermodynamics","Manufacturing Process","Machine Drawing","Fluid Mechanics"],
+"4th Sem":["Theory of Machines","Machine Design","Metrology and Measurement","Industrial Automation","Heat Transfer"],
+"5th Sem":["Computer Aided Design and Manufacturing","Production Technology","Industrial Engineering","Mechanical Engineering Design"],
+"6th Sem":["Project / Internship"]
+},
+AET:{
+"1st Sem":["Engineering Mathematics-I","Engineering Physics","Engineering Chemistry","Essential English Communication","IT Skills"],
+"2nd Sem":["Engineering Mathematics-II","Automotive Chassis","Automotive Engines","Automotive Electrical Systems","Engineering Chemistry"],
+"3rd Sem":["Automotive Engine","Automotive Chassis","Automotive Electrical and Electronics","Vehicle Maintenance","Automotive Workshop"],
+"4th Sem":["Advanced Automotive System","Automotive Transmission","Automotive Pollution and Control","Vehicle Dynamics","Automotive Electronics"],
+"5th Sem":["Automotive Diagnostics","Electric and Hybrid Vehicles","Automotive Safety","Automotive Management"],
+"6th Sem":["Project / Internship"]
+},
+MINING:{
+"1st Sem":["Engineering Mathematics-I","Engineering Physics","Engineering Chemistry","Essential English Communication","IT Skills"],
+"2nd Sem":["Engineering Mathematics-II","Mining Geology","Mine Surveying","Mining Machinery","Engineering Chemistry"],
+"3rd Sem":["Mining Geology","Mine Surveying","Mining Machinery","Mine Development","Mining Methods"],
+"4th Sem":["Underground Mining","Surface Mining","Mine Ventilation","Rock Mechanics","Mine Surveying"],
+"5th Sem":["Mine Safety","Mine Management","Mining Machinery","Mine Environment"],
+"6th Sem":["Project / Internship"]
+}
+};
+
+function populateSemesterSelect(id,syllabus,selected=""){
+let s=document.getElementById(id);
+if(!s)return;
+
+s.innerHTML='<option value="">Select Semester</option>';
+
+(semesterOptions[syllabus]||[]).forEach(x=>{
+let o=document.createElement("option");
+o.value=x;
+o.textContent=x;
+
+if(x===selected)o.selected=true;
+
+s.appendChild(o);
+});
+}
+
+function selectSyllabus(x){
+
+currentSyllabus=x;
+
+document.getElementById("selectedSyllabusText").innerText=x;
+document.getElementById("semesterBox").classList.remove("hidden");
+
+let old=document.getElementById("firstPageSemester").value;
+let allowed=semesterOptions[x]||[];
+
+populateSemesterSelect(
+"firstPageSemester",
+x,
+allowed.includes(old)?old:""
+);
+
+if(!allowed.includes(old))selectedSemester="";
+
+localStorage.setItem("currentSyllabus",x);
+}
+
+function semesterSelected(){
+
+selectedSemester=
+document.getElementById("firstPageSemester").value;
+
+if(selectedSemester)
+localStorage.setItem(
+"selectedSemester",
+selectedSemester
+);
+}
+
+function getSyllabusFromSemester(s){
+
+return ["1st Sem","2nd Sem","3rd Sem","4th Sem"].includes(s)
+?"C-25":
+["5th Sem","6th Sem"].includes(s)
+?"C-20":"";
+}
+
+function selectDepartment(d,b){
+
+currentDepartment=d;
+
+document.querySelectorAll(".department-btn")
+.forEach(x=>x.classList.remove("active"));
+
+b.classList.add("active");
+
+document.getElementById("mentorBox")
+.classList.remove("hidden");
+
+document.getElementById("syllabusBox")
+.classList.remove("hidden");
+
+document.getElementById("selectedDepartmentText")
+.innerText=d;
+
+document.getElementById("selectedMentorText")
+.innerText="Not Selected";
+
+document.getElementById("passwordBox")
+.classList.add("hidden");
+
+document.getElementById("mentorPassword").value="";
+
+let s=document.getElementById("mentorName");
+
+s.innerHTML='<option value="">Select Mentor</option>';
+
+(departmentMentors[d]||[]).forEach(m=>{
+
+let o=document.createElement("option");
+
+o.value=m;
+o.textContent=m;
+
+s.appendChild(o);
+
+});
+
+currentMentor="";
+}
+
+function mentorSelected(){
+
+let m=document.getElementById("mentorName").value;
+
+if(!m){
+
+document.getElementById("selectedMentorText")
+.innerText="Not Selected";
+
+document.getElementById("passwordBox")
+.classList.add("hidden");
+
+currentMentor="";
+
+return;
+}
+
+currentMentor=m;
+
+document.getElementById("selectedMentorText")
+.innerText=m;
+
+document.getElementById("passwordBox")
+.classList.remove("hidden");
+
+document.getElementById("mentorPassword").focus();
+}
+
+/* =========================
+   FORGOT PASSWORD
+========================= */
+
+function showForgotPassword(){
+
+let mentor=document.getElementById("mentorName").value;
+
+if(!mentor){
+
+alert("Please select Mentor first.");
+
+return;
+}
+
+resetMentor=mentor;
+
+document.getElementById("forgotMentor").value=mentor;
+
+let data=mentorSecurity[mentor];
+
+if(!data){
+
+alert("Security question not available for this mentor.");
+
+return;
+}
+
+document.getElementById("securityQuestion").innerText=
+"🔐 Security Question: "+data.question;
+
+document.getElementById("securityAnswer").value="";
+
+document.getElementById("newMentorPassword").value="";
+document.getElementById("confirmMentorPassword").value="";
+
+document.getElementById("newPasswordSection")
+.classList.add("hidden");
+
+document.getElementById("forgotBox")
+.classList.remove("hidden");
+
+document.getElementById("securityAnswer").focus();
+
+}
+
+function verifySecurityAnswer(){
+
+let answer=
+document.getElementById("securityAnswer")
+.value.trim()
+.toLowerCase();
+
+if(!answer){
+
+alert("Please enter your answer.");
+
+return;
+}
+
+let data=mentorSecurity[resetMentor];
+
+if(!data){
+
+alert("Security question not available.");
+
+return;
+}
+
+if(answer!==data.answer.toLowerCase()){
+
+alert("❌ Wrong answer. Please try again.");
+
+document.getElementById("securityAnswer").value="";
+
+return;
+}
+
+alert("✅ Answer verified. Now create your new password.");
+
+document.getElementById("newPasswordSection")
+.classList.remove("hidden");
+
+document.getElementById("newMentorPassword").focus();
+
+}
+
+function resetMentorPassword(){
+
+let newPass=
+document.getElementById("newMentorPassword")
+.value.trim();
+
+let confirmPass=
+document.getElementById("confirmMentorPassword")
+.value.trim();
+
+if(!newPass||!confirmPass){
+
+alert("Please enter new password.");
+
+return;
+}
+
+if(newPass.length<4){
+
+alert("Password must contain at least 4 characters.");
+
+return;
+}
+
+if(newPass!==confirmPass){
+
+alert("❌ Passwords do not match.");
+
+return;
+}
+
+/* ONLY SELECTED MENTOR PASSWORD CHANGES */
+mentorPasswords[resetMentor]=newPass;
+
+savedMentorPasswords[resetMentor]=newPass;
+
+localStorage.setItem(
+"mentorPasswords",
+JSON.stringify(savedMentorPasswords)
+);
+
+alert(
+"✅ Password changed successfully for "+resetMentor+
+".\nPlease login with your new password."
+);
+
+closeForgotPassword();
+
+document.getElementById("mentorPassword").value="";
+
+}
+
+function closeForgotPassword(){
+
+document.getElementById("forgotBox")
+.classList.add("hidden");
+
+document.getElementById("securityAnswer").value="";
+document.getElementById("newMentorPassword").value="";
+document.getElementById("confirmMentorPassword").value="";
+
+document.getElementById("newPasswordSection")
+.classList.add("hidden");
+
+resetMentor="";
+
+}
+
+/* =========================
+   LOGIN
+========================= */
+
+function submitCollege(){
+
+let mentor=document.getElementById("mentorName").value;
+
+let password=
+document.getElementById("mentorPassword").value;
+
+let semester=
+document.getElementById("firstPageSemester").value;
+
+if(!currentDepartment)
+return alert("Please select Department");
+
+if(!mentor)
+return alert("Please select Mentor");
+
+if(!password)
+return alert("Please enter Mentor Password");
+
+if(mentorPasswords[mentor]!==password){
+
+document.getElementById("mentorPassword").value="";
+
+return alert("❌ Incorrect Mentor Password");
+}
+
+if(!currentSyllabus)
+return alert("Please select C-25 or C-20 syllabus");
+
+if(!semester)
+return alert("Please select Semester");
+
+if(getSyllabusFromSemester(semester)!==currentSyllabus)
+return alert("Selected syllabus and semester do not match.");
+
+currentMentor=mentor;
+selectedSemester=semester;
+
+localStorage.setItem("currentDepartment",currentDepartment);
+localStorage.setItem("currentMentor",currentMentor);
+localStorage.setItem("currentSyllabus",currentSyllabus);
+localStorage.setItem("selectedSemester",selectedSemester);
+
+document.getElementById("displayMentor").innerText=currentMentor;
+document.getElementById("displayDepartment").innerText=currentDepartment;
+document.getElementById("displaySyllabus").innerText=currentSyllabus;
+document.getElementById("displayStudentSemester").innerText=selectedSemester;
+
+document.getElementById("studentSemesterFilter").value=selectedSemester;
+
+document.getElementById("collegePage")
+.classList.add("hidden");
+
+document.getElementById("studentPage")
+.classList.remove("hidden");
+
+displayStudents();
+
+}
+
+/* STUDENT DATA */
+
+function getCurrentMentorData(){
+
+if(!allStudents[currentMentor])
+allStudents[currentMentor]={};
+
+return allStudents[currentMentor];
+
+}
+
+function getCurrentStudents(){
+
+let d=getCurrentMentorData();
+
+if(!d[currentDepartment])
+d[currentDepartment]=[];
+
+return d[currentDepartment];
+
+}
+
+function saveData(){
+
+localStorage.setItem(
+"mentorDepartmentStudents",
+JSON.stringify(allStudents)
+);
+
+}
+
+function escapeHtml(v){
+
+return String(v??"").replace(
+/[&<>"']/g,
+m=>({
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#039;"
+}[m])
+);
+
+}
+
+function sortStudents(a){
+
+return a.sort(
+(x,y)=>
+(x.name||"").localeCompare(
+y.name||"",
+undefined,
+{sensitivity:"base"}
+)
+||
+String(x.regNo||"").localeCompare(
+String(y.regNo||""),
+undefined,
+{numeric:true}
+)
+);
+
+}
+
+function displayStudents(){
+
+let body=document.getElementById("studentBody");
+
+body.innerHTML="";
+
+let students=getCurrentStudents();
+
+let filtered=
+selectedSemester==="ALL"
+?[...students]
+:students.filter(
+s=>s.semester===selectedSemester
+);
+
+sortStudents(filtered);
+
+document.getElementById("studentListTitle")
+.innerText=
+selectedSemester==="ALL"
+?"All Semester Students"
+:currentDepartment+" - "+selectedSemester+" Students";
+
+document.getElementById("displayStudentSemester")
+.innerText=
+selectedSemester==="ALL"
+?"All Semesters"
+:selectedSemester;
+
+displaySubjectTabs();
+
+if(!filtered.length){
+
+body.innerHTML=
+'<tr><td colspan="6">No students found.</td></tr>';
+
+return;
+}
+
+filtered.forEach((s,i)=>{
+
+let ai=students.indexOf(s);
+
+body.innerHTML+=`
+<tr>
+<td>${i+1}</td>
+<td>${escapeHtml(s.name)}</td>
+<td>${escapeHtml(s.regNo)}</td>
+<td>${escapeHtml(s.semester)}</td>
+<td>${escapeHtml(s.phoneNo||"")}</td>
+<td class="action-buttons">
+<button class="edit-btn" onclick="editStudent(${ai})">Edit</button>
+<button class="delete-btn" onclick="deleteStudent(${ai})">Delete</button>
+</td>
+</tr>`;
+
+});
+
+}
+
+function displaySubjectTabs(){
+
+let box=document.getElementById("subjectTabs");
+
+box.innerHTML="";
+
+if(selectedSemester==="ALL"){
+
+box.innerHTML=
+"<span style='color:#64748b;font-weight:700'>Select a semester to view subjects</span>";
+
+return;
+}
+
+(subjects[currentDepartment]?.[selectedSemester]||[])
+.forEach(s=>{
+
+let b=document.createElement("button");
+
+b.className=
+"subject-tab"+
+(s===selectedSubject?" active":"");
+
+b.innerText=s;
+
+b.onclick=()=>{
+
+selectedSubject=s;
+
+displaySubjectTabs();
+
+showMarksPage(s);
+
+};
+
+box.appendChild(b);
+
+});
+
+}
+
+function filterStudentsBySemester(){
+
+selectedSemester=
+document.getElementById("studentSemesterFilter").value;
+
+localStorage.setItem(
+"selectedSemester",
+selectedSemester
+);
+
+selectedSubject="";
+
+displayStudents();
+
+}
+
+function showAddStudentPage(){
+
+["studentPage","marksPage","attendancePage"]
+.forEach(id=>
+document.getElementById(id).classList.add("hidden")
+);
+
+document.getElementById("addStudentPage")
+.classList.remove("hidden");
+
+document.getElementById("addPageDepartment").innerText=currentDepartment;
+document.getElementById("addPageMentor").innerText=currentMentor;
+document.getElementById("addPageSyllabus").innerText=currentSyllabus;
+
+["newStudentName","newRegisterNumber","newPhoneNumber"]
+.forEach(id=>
+document.getElementById(id).value=""
+);
+
+populateSemesterSelect(
+"newSemester",
+currentSyllabus,
+selectedSemester==="ALL"?"":selectedSemester
+);
+
+window.scrollTo(0,0);
+
+}
+
+function backToStudentPageFromAdd(){
+
+document.getElementById("addStudentPage")
+.classList.add("hidden");
+
+document.getElementById("studentPage")
+.classList.remove("hidden");
+
+displayStudents();
+
+}
+
+function addStudentFromPage(){
+
+let name=document.getElementById("newStudentName").value.trim();
+let reg=document.getElementById("newRegisterNumber").value.trim();
+let phone=document.getElementById("newPhoneNumber").value.trim();
+let sem=document.getElementById("newSemester").value;
+
+if(!name||!reg||!phone||!sem)
+return alert("Please enter all student details");
+
+if(!/^[0-9]{10}$/.test(phone))
+return alert("Enter valid 10 digit phone number");
+
+if(getSyllabusFromSemester(sem)!==currentSyllabus)
+return alert("Semester does not match selected syllabus");
+
+let st=getCurrentStudents();
+
+if(st.some(s=>s.regNo===reg))
+return alert("Register Number already exists");
+
+st.push({
+name,
+regNo:reg,
+phoneNo:phone,
+semester:sem,
+marks:{},
+attendance:{}
+});
+
+saveData();
+
+selectedSemester=sem;
+
+document.getElementById("studentSemesterFilter").value=sem;
+
+backToStudentPageFromAdd();
+
+alert("Student added successfully!");
+
+}
+
+function editStudent(i){
+
+let s=getCurrentStudents()[i];
+
+if(!s)return;
+
+document.getElementById("editIndex").value=i;
+
+document.getElementById("editStudentName").value=s.name;
+
+document.getElementById("editRegisterNumber").value=s.regNo;
+
+document.getElementById("editPhoneNumber").value=s.phoneNo||"";
+
+populateSemesterSelect(
+"editSemester",
+currentSyllabus,
+s.semester
+);
+
+document.getElementById("editStudentForm")
+.classList.remove("hidden");
+
+}
+
+function saveEditedStudent(){
+
+let i=Number(
+document.getElementById("editIndex").value
+);
+
+let name=
+document.getElementById("editStudentName").value.trim();
+
+let reg=
+document.getElementById("editRegisterNumber").value.trim();
+
+let phone=
+document.getElementById("editPhoneNumber").value.trim();
+
+let sem=
+document.getElementById("editSemester").value;
+
+if(!name||!reg||!phone||!sem)
+return alert("Please enter all details");
+
+if(!/^[0-9]{10}$/.test(phone))
+return alert("Enter valid 10 digit phone number");
+
+let st=getCurrentStudents();
+
+if(st.some(
+(s,x)=>s.regNo===reg&&x!==i
+))
+return alert("Register Number already exists");
+
+st[i].name=name;
+st[i].regNo=reg;
+st[i].phoneNo=phone;
+st[i].semester=sem;
+
+saveData();
+
+document.getElementById("editStudentForm")
+.classList.add("hidden");
+
+displayStudents();
+
+alert("Student details updated successfully!");
+
+}
+
+function cancelEdit(){
+
+document.getElementById("editStudentForm")
+.classList.add("hidden");
+
+}
+
+function deleteStudent(i){
+
+let s=getCurrentStudents();
+
+if(
+s[i] &&
+confirm("Delete "+s[i].name+"?")
+){
+
+s.splice(i,1);
+
+saveData();
+
+displayStudents();
+
+}
+
+}
+
+/* MARKS */
+
+function showMarksPage(subject=null){
+
+if(selectedSemester==="ALL")
+return alert("Please select a semester first.");
+
+if(subject)selectedSubject=subject;
+
+if(!selectedSubject)
+selectedSubject=
+(subjects[currentDepartment]?.[selectedSemester]||[])[0]||"";
+
+["studentPage","attendancePage","addStudentPage"]
+.forEach(id=>
+document.getElementById(id).classList.add("hidden")
+);
+
+document.getElementById("marksPage")
+.classList.remove("hidden");
+
+document.getElementById("marksMentor").innerText=currentMentor;
+document.getElementById("marksDepartment").innerText=currentDepartment;
+document.getElementById("marksSyllabus").innerText=currentSyllabus;
+document.getElementById("marksSemester").innerText=selectedSemester;
+
+document.getElementById("marksSubjectTitle")
+.innerText=selectedSubject+" - Marks Entry";
+
+displayMarksSubjectTabs();
+displayMarks();
+
+window.scrollTo(0,0);
+
+}
+
+function displayMarksSubjectTabs(){
+
+let box=document.getElementById("marksSubjectTabs");
+
+box.innerHTML="";
+
+(subjects[currentDepartment]?.[selectedSemester]||[])
+.forEach(s=>{
+
+let b=document.createElement("button");
+
+b.className=
+"subject-tab"+
+(s===selectedSubject?" active":"");
+
+b.innerText=s;
+
+b.onclick=()=>{
+selectedSubject=s;
+showMarksPage(s);
+};
+
+box.appendChild(b);
+
+});
+
+}
+
+function getSubjectMarks(s){
+
+if(!s.marks)s.marks={};
+
+if(!s.marks[selectedSubject])
+s.marks[selectedSubject]={
+test1:0,
+test2:0,
+test3:0,
+test4:0
+};
+
+return s.marks[selectedSubject];
+
+}
+
+function displayMarks(){
+
+let body=document.getElementById("marksBody");
+
+body.innerHTML="";
+
+let students=
+getCurrentStudents()
+.filter(s=>s.semester===selectedSemester);
+
+sortStudents(students);
+
+if(!students.length){
+
+body.innerHTML=
+'<tr><td colspan="8">No students available.</td></tr>';
+
+return;
+
+}
+
+students.forEach((s,i)=>{
+
+let ai=getCurrentStudents().indexOf(s);
+
+let m=getSubjectMarks(s);
+
+let total=
++m.test1+
++m.test2+
++m.test3+
++m.test4;
+
+body.innerHTML+=`
+<tr>
+<td>${i+1}</td>
+<td>${escapeHtml(s.name)}</td>
+<td>${escapeHtml(s.regNo)}</td>
+${["test1","test2","test3","test4"]
+.map(t=>`
+<td>
+<input
+class="marks-input"
+type="number"
+min="0"
+max="100"
+value="${m[t]}"
+onchange="updateSubjectMark(${ai},'${t}',this.value)">
+</td>
+`).join("")}
+<td><b>${total}</b></td>
+</tr>`;
+
+});
+
+}
+
+function updateSubjectMark(i,t,v){
+
+let m=getSubjectMarks(
+getCurrentStudents()[i]
+);
+
+m[t]=Math.max(
+0,
+Math.min(100,Number(v)||0)
+);
+
+saveData();
+
+displayMarks();
+
+}
+
+function backToStudents(){
+
+document.getElementById("marksPage")
+.classList.add("hidden");
+
+document.getElementById("studentPage")
+.classList.remove("hidden");
+
+displayStudents();
+
+window.scrollTo(0,0);
+
+}
+
+/* ATTENDANCE */
+
+function showAttendancePage(){
+
+if(selectedSemester==="ALL")
+return alert("Please select a semester first.");
+
+["studentPage","marksPage","addStudentPage"]
+.forEach(id=>
+document.getElementById(id).classList.add("hidden")
+);
+
+document.getElementById("attendancePage")
+.classList.remove("hidden");
+
+document.getElementById("attendanceMentor").innerText=currentMentor;
+document.getElementById("attendanceDepartment").innerText=currentDepartment;
+document.getElementById("attendanceSyllabus").innerText=currentSyllabus;
+document.getElementById("attendanceSemester").innerText=selectedSemester;
+
+let list=
+subjects[currentDepartment]?.[selectedSemester]||[];
+
+if(!selectedSubject||!list.includes(selectedSubject))
+selectedSubject=list[0]||"";
+
+displayAttendanceSubjectTabs();
+
+let input=document.getElementById("attendanceMonth");
+
+if(!input.value){
+
+let d=new Date();
+
+input.value=
+d.getFullYear()+
+"-"+
+String(d.getMonth()+1).padStart(2,"0");
+
+}
+
+displayAttendance();
+
+window.scrollTo(0,0);
+
+}
+
+function displayAttendanceSubjectTabs(){
+
+let box=
+document.getElementById("attendanceSubjectTabs");
+
+box.innerHTML="";
+
+(subjects[currentDepartment]?.[selectedSemester]||[])
+.forEach(s=>{
+
+let b=document.createElement("button");
+
+b.className=
+"subject-tab"+
+(s===selectedSubject?" active":"");
+
+b.innerText=s;
+
+b.onclick=()=>{
+selectedSubject=s;
+displayAttendanceSubjectTabs();
+displayAttendance();
+};
+
+box.appendChild(b);
+
+});
+
+document.getElementById("attendanceSelectedSubject")
+.innerText=selectedSubject;
+
+}
+
+function displayAttendance(){
+
+let month=document.getElementById("attendanceMonth").value;
+if(!month || !selectedSubject)return;
+
+let [year,monthNo]=month.split("-").map(Number);
+let days=new Date(year,monthNo,0).getDate();
+let monthKey=year+"-"+String(monthNo).padStart(2,"0");
+
+let students=getCurrentStudents().filter(s=>s.semester===selectedSemester);
+sortStudents(students);
+
+let head=document.getElementById("attendanceHead");
+let body=document.getElementById("attendanceBody");
+
+head.innerHTML="";
+body.innerHTML="";
+
+/* ---------- HEADER ---------- */
+
+let weekRow="<tr>";
+weekRow+="<th rowspan='2'>Sl.No</th>";
+weekRow+="<th rowspan='2'>Student Name</th>";
+weekRow+="<th rowspan='2'>Register Number</th>";
+
+let dateRow="<tr>";
+
+let weekNo=1;
+let d=1;
+
+while(d<=days){
+
+    let dt=new Date(year,monthNo-1,d);
+    let dow=dt.getDay();
+
+    /* Sunday is always its own blank column */
+    if(dow===0){
+        weekRow+=`<th colspan="1" class="attendance-week">Sunday</th>`;
+        d++;
+        continue;
+    }
+
+    /* Monday-Saturday = one week */
+    let start=d;
+    let end=d;
+
+    while(end<days){
+
+        let edow=new Date(year,monthNo-1,end).getDay();
+
+        if(edow===6)break;
+
+        let nextDow=new Date(year,monthNo-1,end+1).getDay();
+
+        if(nextDow===0)break;
+
+        end++;
+    }
+
+    let colspan=end-start+1;
+
+    weekRow+=`<th colspan="${colspan}" class="attendance-week">Week ${weekNo}</th>`;
+
+    d=end+1;
+    weekNo++;
+}
+
+weekRow+="<th rowspan='2' class='present-total'>Present</th>";
+weekRow+="<th rowspan='2' class='absent-total'>Absent</th>";
+weekRow+="<th rowspan='2'>%</th>";
+weekRow+="</tr>";
+
+for(let day=1;day<=days;day++){
+
+    let dt=new Date(year,monthNo-1,day);
+    let dow=dt.getDay();
+    let dayName=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][dow];
+
+    if(dow===0){
+        dateRow+=`<th class="sunday-cell">Sun</th>`;
+    }else{
+        dateRow+=`<th>${day}<span class="attendance-date">${dayName}</span></th>`;
+    }
+}
+
+dateRow+="</tr>";
+
+head.innerHTML=weekRow+dateRow;
+
+/* ---------- STUDENT ROWS ---------- */
+
+students.forEach((s,i)=>{
+
+    let originalIndex=getCurrentStudents().indexOf(s);
+
+    if(!s.attendance)s.attendance={};
+
+    if(!s.attendance[selectedSubject])
+        s.attendance[selectedSubject]={};
+
+    if(!s.attendance[selectedSubject][monthKey])
+        s.attendance[selectedSubject][monthKey]={};
+
+    let data=s.attendance[selectedSubject][monthKey];
+
+    /* IMPORTANT:
+       Count ONLY actual P and A values.
+       Blank values and Sunday are never counted.
+    */
+    let presentCount=0;
+    let absentCount=0;
+
+    let row=`
+    <tr>
+    <td>${i+1}</td>
+    <td>${escapeHtml(s.name)}</td>
+    <td>${escapeHtml(s.regNo)}</td>`;
+
+    for(let day=1;day<=days;day++){
+
+        let dt=new Date(year,monthNo-1,day);
+        let dow=dt.getDay();
+
+        let value=data[day] || "";
+
+        /* Sunday has no class */
+        if(dow===0){
+
+            row+=`<td class="attendance-cell sunday-cell"></td>`;
+
+            continue;
+        }
+
+        /* Count exactly what is stored */
+        if(value==="P"){
+            presentCount++;
+        }else if(value==="A"){
+            absentCount++;
+        }
+
+        row+=`
+        <td
+        class="attendance-cell ${value==="P" ? "present-cell" : ""}${value==="A" ? " absent-cell" : ""}"
+        onclick="toggleAttendance(${originalIndex},'${monthKey}',${day})"
+        title="${value==="P" ? "Present - tap again for Absent" : value==="A" ? "Absent - tap again for blank" : "Tap once for Present"}">
+        ${value==="P" ? "P" : value==="A" ? "A" : ""}
+        </td>`;
+    }
+
+    /* Only P + A are valid attendance days */
+    let markedDays=presentCount+absentCount;
+
+    let percentage=
+        markedDays>0
+        ? ((presentCount/markedDays)*100).toFixed(1)
+        : "0.0";
+
+    row+=`
+    <td class="present-total"><b>${presentCount}</b></td>
+    <td class="absent-total"><b>${absentCount}</b></td>
+    <td class="attendance-percent"><b>${percentage}%</b></td>
+    </tr>`;
+
+    body.innerHTML+=row;
+});
+
+}
+
+function toggleAttendance(index,key,day){
+
+let [year,monthNo]=key.split("-").map(Number);
+let clickedDate=new Date(year,monthNo-1,day);
+
+/* Sunday = no class, never save attendance */
+if(clickedDate.getDay()===0)return;
+
+let students=getCurrentStudents();
+let s=students[index];
+
+if(!s)return;
+
+if(!s.attendance)s.attendance={};
+
+if(!s.attendance[selectedSubject])
+    s.attendance[selectedSubject]={};
+
+if(!s.attendance[selectedSubject][key])
+    s.attendance[selectedSubject][key]={};
+
+let data=s.attendance[selectedSubject][key];
+let current=data[day] || "";
+
+/* 1st tap: P
+   2nd tap: A
+   3rd tap: blank */
+if(current===""){
+    data[day]="P";
+}else if(current==="P"){
+    data[day]="A";
+}else if(current==="A"){
+    delete data[day];
+}
+
+saveData();
+displayAttendance();
+
+}
+
+function setAttendance(index,key,day,value){
+
+let s=getCurrentStudents()[index];
+
+if(!s)return;
+
+if(!s.attendance)s.attendance={};
+
+if(!s.attendance[selectedSubject])
+s.attendance[selectedSubject]={};
+
+if(!s.attendance[selectedSubject][key])
+s.attendance[selectedSubject][key]={};
+
+if(
+s.attendance[selectedSubject][key][day]===value
+)
+delete s.attendance[selectedSubject][key][day];
+
+else
+s.attendance[selectedSubject][key][day]=value;
+
+saveData();
+
+displayAttendance();
+
+}
+
+function backFromAttendance(){
+
+document.getElementById("attendancePage")
+.classList.add("hidden");
+
+document.getElementById("studentPage")
+.classList.remove("hidden");
+
+displayStudents();
+
+window.scrollTo(0,0);
+
+}
+
+/* PRINT */
+
+function exportStudents(){
+
+document.body.classList.remove(
+"print-marks",
+"print-attendance"
+);
+
+document.body.classList.add("print-students");
+
+window.print();
+
+}
+
+function exportMarks(){
+
+document.body.classList.remove(
+"print-students",
+"print-attendance"
+);
+
+document.body.classList.add("print-marks");
+
+window.print();
+
+}
+
+function exportAttendance(){
+
+displayAttendance();
+
+document.body.classList.remove(
+"print-students",
+"print-marks"
+);
+
+document.body.classList.add("print-attendance");
+
+window.print();
+
+}
+
+window.addEventListener(
+"afterprint",
+()=>{
+document.body.classList.remove(
+"print-students",
+"print-marks",
+"print-attendance"
+);
+}
+);
+
+/* =========================
+   LOGOUT
+========================= */
+
+function logout(){
+
+if(!confirm("Logout from Mentor account?"))
+return;
+
+currentDepartment="";
+currentMentor="";
+currentSyllabus="";
+selectedSemester="ALL";
+selectedSubject="";
+
+localStorage.removeItem("currentDepartment");
+localStorage.removeItem("currentMentor");
+localStorage.removeItem("currentSyllabus");
+localStorage.removeItem("selectedSemester");
+
+[
+"studentPage",
+"marksPage",
+"attendancePage",
+"addStudentPage"
+].forEach(id=>
+document.getElementById(id).classList.add("hidden")
+);
+
+document.getElementById("collegePage")
+.classList.remove("hidden");
+
+document.getElementById("mentorBox")
+.classList.add("hidden");
+
+document.getElementById("passwordBox")
+.classList.add("hidden");
+
+document.getElementById("syllabusBox")
+.classList.add("hidden");
+
+document.getElementById("semesterBox")
+.classList.add("hidden");
+
+closeForgotPassword();
+
+document.getElementById("mentorName").value="";
+document.getElementById("mentorPassword").value="";
+
+document.getElementById("selectedDepartmentText")
+.innerText="Not Selected";
+
+document.getElementById("selectedMentorText")
+.innerText="Not Selected";
+
+document.getElementById("selectedSyllabusText")
+.innerText="Not Selected";
+
+document.querySelectorAll(".department-btn")
+.forEach(b=>b.classList.remove("active"));
+
+window.scrollTo(0,0);
+
+}
+
+function backToFirstPage(){
+
+document.getElementById("studentPage")
+.classList.add("hidden");
+
+document.getElementById("marksPage")
+.classList.add("hidden");
+
+document.getElementById("attendancePage")
+.classList.add("hidden");
+
+document.getElementById("addStudentPage")
+.classList.add("hidden");
+
+document.getElementById("collegePage")
+.classList.remove("hidden");
+
+}
+
+/* =========================
+   LOAD SAVED LOGIN
+========================= */
+
+window.onload=function(){
+
+let dep=
+localStorage.getItem("currentDepartment");
+
+let mentor=
+localStorage.getItem("currentMentor");
+
+let sem=
+localStorage.getItem("selectedSemester");
+
+let syllabus=
+localStorage.getItem("currentSyllabus");
+
+if(dep){
+
+currentDepartment=dep;
+
+document.querySelectorAll(".department-btn")
+.forEach(b=>{
+
+if(b.innerText.trim()===dep)
+selectDepartment(dep,b);
+
+});
+
+}
+
+if(syllabus){
+
+currentSyllabus=syllabus;
+
+let r=
+document.querySelector(
+`input[name="syllabus"][value="${syllabus}"]`
+);
+
+if(r)r.checked=true;
+
+selectSyllabus(syllabus);
+
+}
+
+if(mentor){
+
+setTimeout(()=>{
+
+document.getElementById("mentorName")
+.value=mentor;
+
+mentorSelected();
+
+},100);
+
+}
+
+if(sem){
+
+selectedSemester=sem;
+
+if(currentSyllabus)
+populateSemesterSelect(
+"firstPageSemester",
+currentSyllabus,
+sem
+);
+
+}
+
+};
+
+</script>
+
+</body>
+</html>
+<style>
+.present-total{
+    font-weight:900!important;
+    color:#166534!important;
+    background:#dcfce7!important;
+    text-align:center!important;
+}
+.absent-total{
+    font-weight:900!important;
+    color:#991b1b!important;
+    background:#fee2e2!important;
+    text-align:center!important;
+}
+.attendance-percent{
+    font-weight:900!important;
+    text-align:center!important;
+}
+.sunday-cell{
+    background:#f8fafc!important;
+    color:#94a3b8!important;
+    cursor:default!important;
+}
+</style>
